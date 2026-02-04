@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACAS · AWS Cloud Attack Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="header-title">
+                <div class="header-logo">☁️</div>
+                <div>
+                    <h1>ACAS</h1>
+                    <div class="header-subtitle">AWS Cloud Attack Simulator · Professional Security Training Platform
+                    </div>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button class="btn btn-primary" id="btn-reset">🔄 Reset Environment</button>
+                <button class="btn btn-danger" id="btn-scenario">🎯 Load Scenario</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="panel grid-left">
+            <div class="panel-header">
+                <div class="panel-title">🔴 Red Team Terminal</div>
+            </div>
+            <div class="terminal-container" id="attacker-terminal"></div>
+        </div>
+
+        <div class="panel grid-right">
+            <div class="panel-header">
+                <div class="panel-title">🔵 Blue Team Terminal</div>
+            </div>
+            <div class="terminal-container" id="defender-terminal"></div>
+        </div>
+
+        <div class="panel grid-left">
+            <div class="panel-header">
+                <div class="panel-title">🌐 Network Topology</div>
+            </div>
+            <div class="network-container">
+                <canvas id="network-canvas"></canvas>
+            </div>
+        </div>
+
+        <div class="panel grid-right">
+            <div class="panel-header">
+                <div class="panel-title">📊 Security Metrics</div>
+            </div>
+            <div id="metrics-dashboard"></div>
+        </div>
+
+        <div class="panel grid-full">
+            <div class="panel-header">
+                <div class="panel-title">📋 Security Events Timeline</div>
+                <span class="panel-badge" id="event-count">0</span>
+            </div>
+            <div class="event-log" id="event-log"></div>
+        </div>
+
+        <div class="panel grid-full">
+            <div class="panel-header">
+                <div class="panel-title">🎴 Threat Intelligence Cards</div>
+                <span class="panel-badge" id="card-count">0</span>
+            </div>
+            <div class="hover-cards-grid" id="hover-cards"></div>
+        </div>
+    </main>
+
+    <!-- Floating Action Buttons -->
+    <button class="help-button" id="btn-help" title="Tutorial">❓</button>
+    <button class="achievements-button" id="btn-achievements" title="Logros">
+        🏆
+        <span class="badge" id="achievement-badge">0</span>
+    </button>
+    <button class="sound-toggle" id="btn-sound" title="Sonido">🔊</button>
+
+    <script>
+        // Load all JavaScript files in order
+        const scripts = [
+            'core/aws-environment.js',
+            'core/exploit-engine.js',
+            'core/defense-engine.js',
+            'components/terminal.js',
+            'components/network-viz.js',
+            'components/metrics-dashboard.js',
+            'components/enhancements.js',
+            'engine.js'
+        ];
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = resolve;
+                script.onerror = () => reject(new Error(`Failed to load ${src}`));
+                document.body.appendChild(script);
+            });
+        }
+
+        async function loadAllScripts() {
+            try {
+                for (const src of scripts) {
+                    await loadScript(src);
+                }
+                console.log('✅ All scripts loaded successfully');
+            } catch (error) {
+                console.error('❌ Error loading scripts:', error);
+                document.body.innerHTML += `
+                    <div style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                                background: #1a1f2e; padding: 2rem; border-radius: 12px; border: 2px solid #ef4444;
+                                color: #e5e7eb; font-family: 'Inter', sans-serif; text-align: center; z-index: 9999;">
+                        <h2 style="color: #ef4444; margin-bottom: 1rem;">⚠️ Error al cargar la aplicación</h2>
+                        <p style="margin-bottom: 1rem;">No se pudieron cargar todos los archivos JavaScript.</p>
+                        <p style="font-size: 0.875rem; color: #94a3b8;">
+                            Asegúrate de que todos los archivos estén en las carpetas correctas:<br>
+                            - core/aws-environment.js<br>
+                            - core/exploit-engine.js<br>
+                            - core/defense-engine.js<br>
+                            - components/terminal.js<br>
+                            - components/network-viz.js<br>
+                            - components/metrics-dashboard.js<br>
+                            - components/enhancements.js<br>
+                            - engine.js
+                        </p>
+                        <button onclick="location.reload()" style="margin-top: 1rem; padding: 0.5rem 1rem; 
+                                background: #3b82f6; border: none; border-radius: 6px; color: white; 
+                                cursor: pointer; font-weight: 600;">Reintentar</button>
+                    </div>
+                `;
+            }
+        }
+
+        loadAllScripts();
+    </script>
+</body>
+
+</html>
