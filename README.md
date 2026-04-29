@@ -75,40 +75,7 @@ Plataforma Profesional de Entrenamiento en Ciberseguridad para AWS
 - **Timeline de Eventos**: Registro cronológico completo
 - **Tema Cybersecurity**: Dark mode con efectos de glow y animaciones suaves
 
-### Resumen Visual 
-- **Estructura del Proyecto (N8N)**
-╔═══════════════════════════════════════════════════════════════╗
-║            AWS-ANTIGRAVITYCLOUD - Estructura General          ║
-╠═══════════════════════════════════════════════════════════════╣
-║                                                               ║
-║  index.html ──▶ engine.js ──▶ components/hover-cards.js      ║
-║                    │                    │                     ║
-║                    ▼                    ▼                     ║
-║              core/ ◀──────────────── 9 CARDS                 ║
-║              scenarios/                                       ║
-║                                                               ║
-╚═══════════════════════════════════════════════════════════════╝
 
-- **Arquitectura del Componente**
-
-┌─────────────────────────────────────────────────────────────┐
-│              HOVER CARDS COMPONENT (N8N)               │
-├─────────────────────────────────────────────────────────────┤
-│                                                             │
-│  HoverCards Class ──▶ createCards() ──▶ createCard()       │
-│        │               │                   │                │
-│        ▼               ▼                   ▼                │
-│  init()         defaultCards        9 DOM Elements          │
-│  addCard()      createCardsArray    (grid layout)           │
-│  removeCard()                        │                      │
-│  updateCard()                        ▼                      │
-│  setCards()                     ┌─────────┐                 │
-│                                  │  CARDS  │                │
-│                                  │🔓🔑🔥📦 │              │
-│                                  │🌐🛡️📊☁️ │              │
-│                                  └─────────┘                │
-│                                                             │
-└─────────────────────────────────────────────────────────────┘
 ### Tarjetas Incluidas
 
 #	Tarjeta	Icono	Variante	Efecto
@@ -131,20 +98,6 @@ Plataforma Profesional de Entrenamiento en Ciberseguridad para AWS
 
 
 
-Efectos CSS por Capas
-.hover-card
- ├── :before ──▶ Barra de borde (gradient animado)
- ├── .icon ────▶ Scale + Rotate
- ├── .title ───▶ Color change
- ├── .content ──▶ Max-height expand
- ├── .details ──▶ Staggered reveal
- ├── .tags ─────▶ Slide in
- └── ::after ──▶ Pulse ring (ripple)
-Timeline de Animación
-0ms   ████████░░░░░░░░░░░░░░  Card lift + border expand
-100ms ░░░░░░░░███████░░░░░░░░░  Icon scale + title color
-400ms ░░░░░░░░░░░░░░░███████░░  Content expand + stats reveal
-600ms ░░░░░░░░░░░░░░░░░░░░░░░░█  Pulse ring effect
 
 
 
